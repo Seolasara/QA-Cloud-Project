@@ -1,15 +1,83 @@
-# Bug-Thresher
+# ECI IaaS Cloud QA Project (5인)
 
-## 📋 프로젝트 개요
-Bug-Thresher는 Elice Cloud Infrastructure(ECI) 플랫폼의 API 테스트 자동화 프레임워크입니다.  
-블록 스토리지, 네트워크, 오브젝트 스토리지 등의 API 테스트와 UI 자동화 테스트를 지원합니다.
+## ▪️ 프로젝트 개요
+- ECI는 Elice Cloud Infrastructure로 AI 특화 IaaS 클라우드 플랫폼입니다.
+- 본 프로젝트는 블랙박스 기법을 이용하여 API 명세를 분석하고 이를 바탕으로 테스트를 수행합니다.
+- 144개 테스트 케이스 설계 및 자동화 구축으로 반복 테스트의 효율을 높입니다.
+- API 테스트 및 성능 테스트를 통해 상용 서비스 수준의 품질 목표를 검증합니다.
+- **QA 프로세스, 자동화 코드, CI 파이프라인, 테스트 리포트**까지 실제 서비스 환경에 맞춰 구성했습니다.
 
-## 🎯 테스트 제품
+<br>
+
+## ▪️ QA 대상 및 핵심 기능
 - **Elice Cloud Infrastructure (ECI)**
-  - 블록 스토리지 API (Block Storage)
-  - 네트워크 API (Network)
-  - 오브젝트 스토리지 API (Object Storage)
-  - 웹 UI (로그인, 대시보드)
+ 
+REST API의 CRUD 중심의 리스크 기반으로 테스트 범위를 정의하였으며 주요 기능은 다음과 같습니다.
+<br><br>
+
+| 구분 | 핵심 기능 |
+| --- | --- |
+| **컴퓨트** | 가상머신, 가상 클러스터 |
+| **네트워크** | 네트워크 인터페이스, 서브넷, 가상 네트워크, 공인 IP |
+| **블록 스토리지** | 블록 스토리지, 스냅샷, 스냅샷 스케줄러 |
+| **오브젝트 스토리지** | 버킷, 사용자 |
+| **인프라** | 리전, 영역, 인스턴스 유형, 블록 스토리지 이미지, 공지, 리소스 현황 |
+  
+<br>
+
+## ▪️테스트 결과 요약
+
+| **항목** | **결과** |
+| --- | --- |
+| **총 테스트 케이스** | **144개** |
+| **자동화 성공 케이스** | **118개** |
+| **Jenkins 성공률 평균** | **91.8%** |
+<br>
+
+<details>
+<summary><strong>📌 Allure 리포트 미리보기</strong></summary>
+
+<img width="1414" height="676" alt="image" src="https://github.com/user-attachments/assets/5903ff61-30cc-4dbd-941c-157a6a715469" />
+
+
+<br>
+<img width="1414" height="676" alt="image" src="https://github.com/user-attachments/assets/e8ccdbce-833f-45fd-a51d-db4db8184278" />
+
+## ▪️ API 분석 및 테스트 케이스 설계
+
+### API 분석 및 명세화
+
+- 명세가 제공되지 않은 환경에서 Postman을 활용해 API 엔드포인트를 식별하고, 요청에 대한 응답을 정리하여 명세서를 작성했습니다.
+- 리스크를 고려하여 핵심 기능인 생성, 조회, 수정, 삭제 CRUD를 중심으로 수행했습니다.
+
+<img width="860" height="401" alt="OS-023 PATCH 결함(실제 결과)" src="https://github.com/user-attachments/assets/9dc190da-04bd-4d96-a70d-2f18631b05c6" />
+
+  
+<br>
+
+### 테스트 케이스 설계
+
+핵심 API 기능 안정성을 보증하기 위해 다음을 고려해 TC를 설계했습니다.  
+
+* 리스크 기반
+* CRUD 중심  
+* 예외 처리    
+  
+<br>
+
+### - 대표 API 명세 및 테스트 케이스 미리보기
+
+<img width="1065" height="347" alt="API 명세서" src="https://github.com/user-attachments/assets/8b208c7c-5cfa-4c1d-bfc5-9059a605fe51" />
+
+<img width="1205" height="192" alt="api tc" src="https://github.com/user-attachments/assets/5eea2a2b-5af0-4c47-9757-100df1af4345" />
+
+<br>
+<br>
+
+🔗[전체 API 명세서 보기](https://www.notion.so/ECI-API-2f0e50a9408a80b4a36ce1e2a3c18028?source=copy_link)에서 자세히 확인할 수 있습니다.
+🔗[전체 TC 구글 시트 보기](https://docs.google.com/spreadsheets/d/1ukW-_ksjsG7mcopQSL3xjSRuHYVhdtDd-TwmEyRAvTI/edit?gid=1033011905#gid=1033011905)에서 자세히 확인할 수 있습니다.
+
+<br>
 
 ## 🛠️ 기술 스택
 
